@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <title>{% block title%}{%endblock title%}|Foodies</title>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <li>
+      <button class="btn btn-dark me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar">
+        <i class="bi bi-list"></i>
+      </button>
+    </li>
+    <div class="container-fluid">
+      # side bar
+      # navbar options
+      <a class="navbar-brand" href="#">Foodies</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/home">
+              <i class="bi bi-house-door"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/about">About Us</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="/category" role="button" data-bs-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">
+              Category
+            </a>
+            <div class="dropdown-menu">
+              <a class="dropdown-item" href="/category">Chinease</a>
+              <a class="dropdown-item" href="/category">West Indian</a>
+              <!-- <div class="dropdown-divider"></div> -->
+              <a class="dropdown-item" href="/category">Gujrati</a>
+              <a href=""></a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact Us</a>
+          </li>
+        </ul>
+        <form class="d-flex mx-lg-3 my-lg-0" role="search">
+          <input class="form-control me-2 rounded-pill px-3" type="search" placeholder="Search" aria-label="Search" />
+          <button class="btn btn-outline-success rounded-pill px-3" type="submit">Search</button>
+        </form>
+        <ul class="navbar-nav ms-auto align-items-center gap-2">
+          <li class="nav-item">
+            <a href="/cart" class="nav-link position-relative">
+              <i class="bi bi-cart3 fs-5" style="font-size: 25px; color: white;"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                
+              </span>
+            </a>
+          </li>
+          <li class="nav-item ">
+            {% if user.is_authenticated %}
+            <a href="/logout" class="btn btn-danger rounded-pill px-3">Logout</a>
+            {% else %}
+            <a href="/login" class="btn btn-outline-light rounded-pill px-3">Login</a>
+            {% endif %}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="sidebar">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Foodies</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body">
+
+      <ul class="nav flex-column gap-2">
+        <li class="nav-item">
+          <a href="/category" class="nav-link text-white">
+            <i class="bi bi-grid"></i> MY Account
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="/home" class="nav-link text-white">
+            <i class="bi bi-house-door"></i> Track Your Orders
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="/about" class="nav-link text-white">
+            <i class="bi bi-info-circle"></i> help
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="/contact" class="nav-link text-white">
+            <i class="bi bi-envelope"></i> Contact
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="/contact" class="nav-link text-white">
+            <i class="bi bi-envelope"></i> Logout
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+  </div>
+  {% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-{{ message.tags }} alert-dismissible fade show my-0" role="alert">
+    <strong>{{message}}</strong>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+    </button>
+  </div>
+  {% endfor%}
+  {% endif %}
+  {% block body %}{%endblock body%}
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+    integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>

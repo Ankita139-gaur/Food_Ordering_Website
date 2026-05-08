@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Shopping Cart{% endblock title %}
+
+{% block body %}
+
+<div class="container my-5">
+  <!-- <h2 class="mb-4">Your Cart</h2> -->
+
+  {% if cart_items %}
+  <div class="table-responsive">
+    <table class="table table-dark table-hover align-middle">
+      <thead>
+        <tr>
+          <th scope="col">Product</th>
+          <th scope="col">Price</th>
+          <th scope="col">Quantity</th>
+          <th scope="col">Total</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in cart_items %}
+        <tr>
+          <td>
+            <div class="d-flex align-items-center">
+              <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" width="60" class="me-3 rounded">
+              <span>{{ item.product.name }}</span>
+            </div>
+          </td>
+          <td>${{ item.product.price }}</td>
+          <td>
+            <form method="POST" action="{% url 'update_cart' item.id %}">
+              {% csrf_token %}
+              <input type="number" name="quantity" value="{{ item.quantity }}" min="1" class="form-control w-50 d-inline">
+              <button type="submit" class="btn btn-sm btn-outline-light">Update</button>
+            </form>
+          </td>
+          <td>${{ item.total_price }}</td>
+          <td>
+            <form method="POST" action="{% url 'remove_from_cart' item.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="d-flex justify-content-end mt-4">
+    <h4 class="me-3">Subtotal: ${{ cart_total }}</h4>
+    <a href="{% url 'checkout' %}" class="btn btn-success btn-lg">Proceed to Checkout</a>
+  </div>
+
+  {% else %}
+  <div class="text-center my-5">
+    <h4>Your cart is empty!</h4>
+    <img src="/static/image.png" alt="">
+    <br>
+    <a href="/home" class="btn btn-primary mt-3">Continue Shopping</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock body %}
